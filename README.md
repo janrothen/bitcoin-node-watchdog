@@ -277,6 +277,7 @@ All resources live in the `BitcoinMonitorStack` CloudFormation stack (visible in
 | CloudWatch alarms stuck in INSUFFICIENT_DATA | No data yet — wait up to 1h for the first Lambda invocations |
 | Alarm fires every hour instead of once | OK action not set on alarm — redeploy the CDK stack |
 | DuckDNS lookup returns stale IP | DDNS update cron (`bitcoin-node-watchdog`) not running on Pi — check that cron job |
+| `NodeReachable` alarm right after replacing or resetting a router | With two routers (double NAT), the outer router's port forward is still tied to the old router's MAC or IP — clone the old router's WAN MAC on the new one, or update the forward. A `traceroute` that ends in `!H` from your own public IP means the forward points to a dead address |
 | `/var/log/bitcoin-node-watchdog-cron.log` growing without bound | logrotate drop-in not installed — see [deploy/logrotate.d/README.md](deploy/logrotate.d/README.md) |
 | `BitcoinNode-CheckerDLQ` alarm email | Reachability checker invocations failed all retries — check the Lambda's CloudWatch logs |
 
